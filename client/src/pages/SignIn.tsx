@@ -40,7 +40,7 @@ export default function SignIn() {
           className="w-full space-y-3"
         >
           <Button 
-            onClick={() => setLocation("/home")}
+            onClick={() => setLocation("/wallet")}
             className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-base shadow-lg shadow-blue-600/20 transition-all active:scale-95"
           >
             Connect Wallet

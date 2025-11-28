@@ -7,8 +7,8 @@ export function Navigation() {
   const [location] = useLocation();
 
   const navItems = [
-    { icon: Home, label: "Home", path: "/home" },
     { icon: CreditCard, label: "Wallet", path: "/wallet" },
+    { icon: Home, label: "Timeline", path: "/home" },
     { icon: ArrowLeftRight, label: "Transact", path: "/send-request" },
     { icon: LineChart, label: "Markets", path: "/markets" },
     { icon: User, label: "Profile", path: "/profile" },
