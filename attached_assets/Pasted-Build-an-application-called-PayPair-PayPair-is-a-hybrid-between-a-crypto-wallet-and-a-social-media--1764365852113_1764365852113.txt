@@ -1,0 +1,137 @@
+Build an application called PayPair. PayPair is a hybrid between a crypto wallet and a social media timeline. The app should allow users to:
+
+Post about crypto, investing, markets, and news in a timeline similar to Twitter/X.
+
+Track their crypto holdings, monitor balances, and see asset performance.
+
+Send, request, and pay using crypto (USDC first).
+
+Buy USDC directly inside the app.
+
+Access a clean, simple, easy-to-understand UI that feels modern and fintech-driven.
+
+UI DESIGN REQUIREMENTS
+
+Use the following color palette:
+
+Blue (primary)
+
+White
+
+Clear/translucent UI elements
+
+Charcoal gray accents
+
+Black touches
+
+Overall UI feeling:
+
+Simple
+
+Friendly
+
+Accessible
+
+Modern fintech aesthetic
+
+Light visual depth using translucency
+
+Avoid clutter
+
+PAGE & FEATURE INSTRUCTIONS
+1. Sign-In Page
+
+Display the phrase: “Sign in to access the community.”
+
+Clean and minimal, primary blue background allowed.
+
+2. Card Page (Crypto Wallet screen)
+
+This page should ONLY include:
+
+PayPair CARD
+
+(Send)    (Request)
+
+(BUY USDC)
+
+
+Remove any “Quick Actions” button
+
+Make BUY USDC a visible main action button
+
+Keep the UI clean and spacious
+
+3. Recent Transactions
+
+Should NOT use bubble-style UI
+
+Instead display them as a scrollable timeline format
+
+Move this to a dedicated transactions page, not on the card screen
+
+4. Social Timeline
+
+Similar to Twitter: text posts, charts, screenshots, reactions
+
+Users can like, comment, or repost
+
+Should feel like an active crypto community discussing markets in real time
+
+Posts should be formatted clearly, easy to scan
+
+Use blue, charcoal and white to create a modern feed
+
+Option to filter by coins, topics, or user activity
+
+5. Navigation Structure
+
+Recommended tab bar:
+
+Home / Timeline
+
+Wallet
+
+Send/Request
+
+Markets
+
+Profile
+
+6. Additional Requirements
+
+Smooth animations
+
+Consistent spacing
+
+Rounded cards
+
+Translucent panels where appropriate
+
+Consider accessibility for users who may prefer readable, high-contrast UI
+
+GOAL FOR THE AI
+
+Design and generate the full UI, UX flow, and basic logic of the PayPair app according to everything above. The output should include:
+
+Screens
+
+Layouts
+
+Navigation
+
+Component design
+
+Colors & spacing
+
+Suggested transitions
+
+Wallet interactions
+
+Timeline interactions
+
+Buy USDC flow
+
+Transaction timeline page
+
+Clean and cohesive styling according to the PayPair brand
