@@ -1,6 +1,7 @@
 import { Home, CreditCard, ArrowLeftRight, LineChart, User, Send, ArrowDownLeft, Plus } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
+import logo from '@assets/logo_1764366103620.png';
 
 export function Navigation() {
   const [location] = useLocation();
@@ -41,8 +42,12 @@ export function Navigation() {
 export function TopBar({ title, showBack = false }: { title?: string, showBack?: boolean }) {
   return (
     <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-50 px-4 py-3 flex items-center justify-between">
-      <div className="font-display font-bold text-xl tracking-tight text-primary">
-        {title || "PayPair"}
+      <div className="flex items-center gap-2">
+        {!title ? (
+            <img src={logo} alt="PayPair" className="h-8 w-auto" />
+        ) : (
+            <div className="font-display font-bold text-xl tracking-tight text-primary">{title}</div>
+        )}
       </div>
       <div className="flex gap-2">
         {/* Placeholder for notifications or user avatar if needed later */}
