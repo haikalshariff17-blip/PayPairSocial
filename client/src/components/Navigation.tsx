@@ -1,7 +1,7 @@
 import { Home, CreditCard, ArrowLeftRight, LineChart, User, Send, ArrowDownLeft, Plus } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import logo from '@assets/logo_1764366103620.png';
+import logo from '@assets/logo_1764366373225.png';
 
 export function Navigation() {
   const [location] = useLocation();

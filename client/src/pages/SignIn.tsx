@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import generatedImage from '@assets/generated_images/abstract_modern_fintech_background_with_blue_and_white_gradients.png';
-import logo from '@assets/logo_1764366103620.png';
+import logo from '@assets/logo_1764366373225.png';
 import { Button } from "@/components/ui/button";
 
 export default function SignIn() {
@@ -27,9 +27,8 @@ export default function SignIn() {
           className="mb-8"
         >
           <div className="flex items-center justify-center mx-auto mb-6">
-             <img src={logo} alt="PayPair Logo" className="h-20 w-auto" />
+             <img src={logo} alt="PayPair Logo" className="w-64 h-auto" />
           </div>
-          <h1 className="font-display text-4xl font-bold text-gray-900 mb-2 tracking-tight">PayPair</h1>
           <p className="text-lg text-gray-600 font-medium">Sign in to access the community.</p>
         </motion.div>
 
