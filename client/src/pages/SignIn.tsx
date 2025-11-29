@@ -1,34 +1,31 @@
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
-import generatedImage from '@assets/generated_images/abstract_modern_fintech_background_with_blue_and_white_gradients.png';
-import logo from '@assets/logo_1764366373225.png';
+import logo from '@assets/blue-log-_1764381369352.png';
 import { Button } from "@/components/ui/button";
 
 export default function SignIn() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="relative h-screen w-full flex flex-col items-center justify-center p-6 overflow-hidden bg-white">
-      {/* Background */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={generatedImage} 
-          alt="Background" 
-          className="w-full h-full object-cover opacity-80"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-white/0 via-white/50 to-white bg-[#2845c7]" />
+    <div className="relative h-screen w-full flex flex-col items-center justify-center p-6 overflow-hidden bg-background">
+      {/* Gradient background effect */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       </div>
+      
       <div className="z-10 w-full max-w-sm flex flex-col items-center text-center">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-8"
+          className="mb-12"
         >
-          <div className="flex items-center justify-center mx-auto mb-6">
-             <img src={logo} alt="PayPair Logo" className="w-64 h-auto" />
+          <div className="flex items-center justify-center mx-auto mb-8">
+             <img src={logo} alt="PayPair Logo" className="w-48 h-auto" />
           </div>
-          <p className="text-lg text-gray-600 font-medium">Sign in to access the community.</p>
+          <p className="text-lg text-muted-foreground font-medium">Sign in to access PayPair.</p>
         </motion.div>
 
         <motion.div
@@ -39,13 +36,13 @@ export default function SignIn() {
         >
           <Button 
             onClick={() => setLocation("/wallet")}
-            className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-base shadow-lg shadow-blue-600/20 transition-all active:scale-95"
+            className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-bold text-base shadow-lg shadow-primary/20 transition-all active:scale-95"
           >
             Connect Wallet
           </Button>
           <Button 
-            variant="ghost"
-            className="w-full h-12 text-gray-500 hover:text-gray-800 font-medium"
+            variant="secondary"
+            className="w-full h-14 bg-secondary hover:bg-secondary/80 text-foreground font-semibold"
           >
             Create an account
           </Button>
