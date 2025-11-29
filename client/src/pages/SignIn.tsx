@@ -14,7 +14,6 @@ export default function SignIn() {
         <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       </div>
-      
       <div className="z-10 w-full max-w-sm flex flex-col items-center text-center">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -25,7 +24,7 @@ export default function SignIn() {
           <div className="flex items-center justify-center mx-auto mb-8">
              <img src={logo} alt="PayPair Logo" className="w-96 h-auto" />
           </div>
-          <p className="text-lg text-muted-foreground font-medium">Sign in to access PayPair.</p>
+          <p className="text-lg text-muted-foreground font-medium">Sign in to access the community.</p>
         </motion.div>
 
         <motion.div
