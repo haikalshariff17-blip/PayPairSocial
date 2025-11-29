@@ -16,9 +16,8 @@ export default function SignIn() {
           alt="Background" 
           className="w-full h-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-white/0 via-white/50 to-white" />
+        <div className="absolute inset-0 bg-linear-to-b from-white/0 via-white/50 to-white bg-[#2845c7]" />
       </div>
-
       <div className="z-10 w-full max-w-sm flex flex-col items-center text-center">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
