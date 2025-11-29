@@ -3,6 +3,8 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import logo from '@assets/blue-log-_1764383269273.png';
 
+import logo3 from "@assets/logo3.png";
+
 export function Navigation() {
   const [location] = useLocation();
 
@@ -44,7 +46,7 @@ export function TopBar({ title, showBack = false }: { title?: string, showBack?:
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-white/5 px-4 py-4 flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <img src={logo} alt="PayPair" className="h-24 w-auto" />
+        <img src={logo3} alt="PayPair" className="h-24 w-auto" />
       </div>
       <div className="flex gap-4 text-white">
         <button className="hover:bg-secondary rounded-full p-1 transition-colors">
