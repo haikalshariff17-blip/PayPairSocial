@@ -22,7 +22,7 @@ function ProfileLink({ icon: Icon, label, value }: { icon: any, label: string, v
 
 export default function Profile() {
   return (
-      <div className="min-h-screen bg-gray-50 pb-20">
+      <div className="min-h-screen pb-20 bg-[#ffffff]">
           <TopBar title="Profile" />
           <div className="p-6 flex flex-col items-center bg-white border-b border-gray-100">
             <Avatar className="w-24 h-24 mb-4 border-4 border-blue-50">
