@@ -72,22 +72,6 @@ export default function Wallet() {
           <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">
-                AS
-              </div>
-              <div className="text-sm font-medium text-white">
-                <div>Sent 100 USDC to Alice</div>
-                <div className="text-xs text-muted-foreground">2 hours ago</div>
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="font-semibold text-sm text-foreground">-100.00</div>
-              <div className="text-xs text-muted-foreground">USDC</div>
-            </div>
-          </div>
-
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold text-sm">
                 CB
               </div>
               <div className="text-sm font-medium text-white">
@@ -104,33 +88,82 @@ export default function Wallet() {
           <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold text-sm">
-                JD
+                ☕
               </div>
               <div className="text-sm font-medium text-white">
-                <div>Swapped 50 USDC for SOL</div>
+                <div>Coffee at Brew Haven</div>
+                <div className="text-xs text-muted-foreground">Today</div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="font-semibold text-sm text-foreground">-5.75</div>
+              <div className="text-xs text-muted-foreground">USDC</div>
+            </div>
+          </div>
+
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold text-sm">
+                🍔
+              </div>
+              <div className="text-sm font-medium text-white">
+                <div>Lunch at The Grill</div>
                 <div className="text-xs text-muted-foreground">Yesterday</div>
               </div>
             </div>
             <div className="text-right">
-              <div className="font-semibold text-sm text-foreground">-50.00</div>
+              <div className="font-semibold text-sm text-foreground">-24.50</div>
               <div className="text-xs text-muted-foreground">USDC</div>
             </div>
           </div>
-        </div>
 
-        {/* Banner */}
-        <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
             <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-                    S
-                </div>
-                <div className="text-sm font-medium text-white">
-                    Earn up to 8% APY by staking your SOL
-                </div>
+              <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
+                🍕
+              </div>
+              <div className="text-sm font-medium text-white">
+                <div>Dinner - Pizza Palace</div>
+                <div className="text-xs text-muted-foreground">2 days ago</div>
+              </div>
             </div>
-            <button className="text-muted-foreground hover:text-white">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
+            <div className="text-right">
+              <div className="font-semibold text-sm text-foreground">-32.00</div>
+              <div className="text-xs text-muted-foreground">USDC</div>
+            </div>
+          </div>
+
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm">
+                AS
+              </div>
+              <div className="text-sm font-medium text-white">
+                <div>Sent 100 USDC to Alice</div>
+                <div className="text-xs text-muted-foreground">2 days ago</div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="font-semibold text-sm text-foreground">-100.00</div>
+              <div className="text-xs text-muted-foreground">USDC</div>
+            </div>
+          </div>
+
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold text-sm">
+                🍜
+              </div>
+              <div className="text-sm font-medium text-white">
+                <div>Ramen - Tokyo Express</div>
+                <div className="text-xs text-muted-foreground">3 days ago</div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="font-semibold text-sm text-foreground">-18.99</div>
+              <div className="text-xs text-muted-foreground">USDC</div>
+            </div>
+          </div>
         </div>
         
       </div>
