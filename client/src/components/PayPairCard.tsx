@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import cardImage from '@assets/card_1764366103634.png';
 
+import card_2 from "@assets/card 2.png";
+
 export function PayPairCard() {
   return (
     <div className="w-full max-w-md mx-auto perspective-1000">
@@ -10,7 +12,7 @@ export function PayPairCard() {
         transition={{ duration: 0.8, type: "spring" }}
         className="relative rounded-2xl shadow-xl aspect-[1.58/1] flex flex-col justify-between"
       >
-        <img src={cardImage} alt="PayPair Card" className="w-full h-full object-contain rounded-2xl" />
+        <img src={card_2} alt="PayPair Card" className="w-full h-full object-contain rounded-2xl" />
       </motion.div>
     </div>
   );
