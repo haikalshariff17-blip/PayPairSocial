@@ -67,6 +67,57 @@ export default function Wallet() {
           ))}
         </div>
 
+        {/* Recent Transactions */}
+        <div className="space-y-2">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">
+                AS
+              </div>
+              <div className="text-sm font-medium text-white">
+                <div>Sent 100 USDC to Alice</div>
+                <div className="text-xs text-muted-foreground">2 hours ago</div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="font-semibold text-sm text-foreground">-100.00</div>
+              <div className="text-xs text-muted-foreground">USDC</div>
+            </div>
+          </div>
+
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold text-sm">
+                CB
+              </div>
+              <div className="text-sm font-medium text-white">
+                <div>Received 250 USDC from Coinbase</div>
+                <div className="text-xs text-muted-foreground">Today</div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="font-semibold text-sm text-primary">+250.00</div>
+              <div className="text-xs text-muted-foreground">USDC</div>
+            </div>
+          </div>
+
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold text-sm">
+                JD
+              </div>
+              <div className="text-sm font-medium text-white">
+                <div>Swapped 50 USDC for SOL</div>
+                <div className="text-xs text-muted-foreground">Yesterday</div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="font-semibold text-sm text-foreground">-50.00</div>
+              <div className="text-xs text-muted-foreground">USDC</div>
+            </div>
+          </div>
+        </div>
+
         {/* Banner */}
         <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
             <div className="flex items-center gap-3">
