@@ -44,7 +44,7 @@ export function Navigation() {
 
 export function TopBar({ title, showBack = false }: { title?: string, showBack?: boolean }) {
   return (
-    <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-white/5 px-4 py-4 flex items-center justify-between">
+    <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-white/5 px-4 py-4 flex items-center justify-between pt-[1px] pb-[1px]">
       <div className="flex items-center gap-2">
         <img src={logo3} alt="PayPair" className="h-24 w-auto" />
       </div>
