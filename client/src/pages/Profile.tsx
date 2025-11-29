@@ -30,7 +30,7 @@ export default function Profile() {
                 <AvatarFallback>AJ</AvatarFallback>
             </Avatar>
             <h2 className="text-xl font-display font-bold text-foreground">Amin H</h2>
-            <p className="text-muted-foreground text-sm">@alexj • PayPair Member</p>
+            <p className="text-muted-foreground text-sm">@aminh• PayPair Member</p>
             
             <div className="flex gap-8 mt-6 w-full justify-center border-t border-white/5 pt-4">
                 <div className="text-center">
