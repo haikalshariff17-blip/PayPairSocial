@@ -9,10 +9,10 @@ export default function Wallet() {
     <div className="min-h-screen bg-gray-50 pb-20">
       <TopBar title="Wallet" />
       
-      <div className="max-w-md mx-auto px-4 pt-6 space-y-8">
+      <div className="max-w-2xl mx-auto px-4 pt-6 space-y-8">
         
         {/* Card Section */}
-        <section>
+        <section className="-mx-2 sm:mx-0">
           <PayPairCard />
           <div className="mt-6 text-center">
             <div className="text-sm text-gray-500 font-medium mb-1">Total Balance</div>
