@@ -3,6 +3,8 @@ import { useLocation } from "wouter";
 import logo from '@assets/blue-log-_1764381369352.png';
 import { Button } from "@/components/ui/button";
 
+import paypairlogo from "@assets/paypairlogo.png";
+
 export default function SignIn() {
   const [, setLocation] = useLocation();
 
@@ -22,7 +24,7 @@ export default function SignIn() {
           className="mb-12"
         >
           <div className="flex items-center justify-center mx-auto mb-8">
-             <img src={logo} alt="PayPair Logo" className="w-96 h-auto" />
+             <img src={paypairlogo} alt="PayPair Logo" className="w-96 h-auto" />
           </div>
           <p className="text-lg text-muted-foreground font-medium">Sign in to access the community.</p>
         </motion.div>
