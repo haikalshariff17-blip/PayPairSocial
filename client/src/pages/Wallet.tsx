@@ -37,7 +37,7 @@ export default function Wallet() {
           whileTap={{ scale: 0.98 }}
         >
           <Button className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-bold text-lg shadow-lg shadow-primary/20">
-            Buy SOL with Cash
+            Buy USDC
           </Button>
         </motion.div>
 

@@ -56,21 +56,21 @@
   --popover: 240 4% 12%;
   --popover-foreground: 0 0% 100%;
 
-  /* Primary: Lavender/Purple */
-  --primary: 255 100% 80%; /* #BFA5FF approx */
-  --primary-foreground: 240 4% 10%;
+  /* Primary: Vivid Blue */
+  --primary: 221 83% 53%; /* #175CD3 approx, bright blue */
+  --primary-foreground: 0 0% 100%;
 
   /* Secondary: Dark Grey for icon buttons */
   --secondary: 240 4% 16%;
-  --secondary-foreground: 255 100% 80%;
+  --secondary-foreground: 0 0% 100%;
 
   /* Muted: Gray */
   --muted: 240 4% 16%;
   --muted-foreground: 240 5% 60%;
 
-  /* Accent: Darker purple for gradients */
-  --accent: 255 100% 70%; 
-  --accent-foreground: 240 4% 10%;
+  /* Accent: Darker Blue for gradients */
+  --accent: 221 83% 40%; 
+  --accent-foreground: 0 0% 100%;
 
   /* Destructive */
   --destructive: 0 84.2% 60.2%;

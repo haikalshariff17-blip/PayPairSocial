@@ -6,24 +6,24 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-background pb-20">
       <TopBar title="Timeline" />
       
-      <div className="sticky top-[57px] z-30 bg-white/90 backdrop-blur-sm border-b border-gray-100 px-4 py-2">
+      <div className="sticky top-[73px] z-30 bg-background/90 backdrop-blur-sm border-b border-white/5 px-4 py-2">
         <Tabs defaultValue="all" className="w-full">
-          <TabsList className="w-full bg-gray-100/50 p-1 rounded-lg h-9">
-            <TabsTrigger value="all" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-white data-[state=active]:shadow-xs">All</TabsTrigger>
-            <TabsTrigger value="following" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-white data-[state=active]:shadow-xs">Following</TabsTrigger>
-            <TabsTrigger value="popular" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-white data-[state=active]:shadow-xs">Popular</TabsTrigger>
+          <TabsList className="w-full bg-secondary p-1 rounded-lg h-9">
+            <TabsTrigger value="all" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs text-muted-foreground">All</TabsTrigger>
+            <TabsTrigger value="following" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs text-muted-foreground">Following</TabsTrigger>
+            <TabsTrigger value="popular" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs text-muted-foreground">Popular</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
 
-      <div className="max-w-md mx-auto bg-white min-h-[calc(100vh-110px)]">
-        <div className="p-4 border-b border-gray-100">
+      <div className="max-w-md mx-auto bg-background min-h-[calc(100vh-110px)]">
+        <div className="p-4 border-b border-white/5">
            <div className="flex gap-3">
-             <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">You</div>
-             <div className="flex-1 bg-gray-50 rounded-2xl px-4 py-2.5 text-gray-400 text-sm cursor-text">
+             <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">You</div>
+             <div className="flex-1 bg-secondary rounded-2xl px-4 py-2.5 text-muted-foreground text-sm cursor-text">
                What's happening in crypto?
              </div>
            </div>
