@@ -12,18 +12,18 @@ function MarketRow({ symbol, name, price, change, chartColor }: { symbol: string
   const isPositive = change.startsWith("+");
   
   return (
-    <div className="flex items-center justify-between p-4 border-b border-white/5 hover:bg-secondary/20 transition-colors">
-      <div className="flex items-center gap-3 w-1/3">
-        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-bold text-muted-foreground text-xs">
+    <div className="flex items-center justify-between p-6 border-b border-white/5 hover:bg-secondary/30 transition-colors flex-1">
+      <div className="flex items-center gap-4 w-1/3">
+        <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center font-bold text-muted-foreground text-sm">
             {symbol[0]}
         </div>
         <div>
-          <div className="font-bold text-foreground text-sm">{name}</div>
-          <div className="text-xs text-muted-foreground">{symbol}</div>
+          <div className="font-bold text-foreground text-base">{name}</div>
+          <div className="text-sm text-muted-foreground">{symbol}</div>
         </div>
       </div>
       
-      <div className="w-1/3 h-10">
+      <div className="w-1/3 h-16">
         <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data}>
                 <defs>
@@ -32,14 +32,14 @@ function MarketRow({ symbol, name, price, change, chartColor }: { symbol: string
                         <stop offset="95%" stopColor={chartColor} stopOpacity={0}/>
                     </linearGradient>
                 </defs>
-                <Area type="monotone" dataKey="value" stroke={chartColor} fillOpacity={1} fill={`url(#color-${symbol})`} strokeWidth={2} />
+                <Area type="monotone" dataKey="value" stroke={chartColor} fillOpacity={1} fill={`url(#color-${symbol})`} strokeWidth={2.5} />
             </AreaChart>
         </ResponsiveContainer>
       </div>
 
       <div className="w-1/3 text-right">
-        <div className="font-bold text-foreground text-sm">{price}</div>
-        <div className={`text-xs font-medium ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
+        <div className="font-bold text-foreground text-lg">{price}</div>
+        <div className={`text-base font-semibold ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
             {change}
         </div>
       </div>
@@ -49,10 +49,10 @@ function MarketRow({ symbol, name, price, change, chartColor }: { symbol: string
 
 export default function Markets() {
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="min-h-screen bg-background pb-20 flex flex-col">
       <TopBar title="Markets" />
       
-      <div className="bg-background min-h-[calc(100vh-60px)]">
+      <div className="bg-background flex-1 flex flex-col">
         <MarketRow symbol="BTC" name="Bitcoin" price="$98,450.00" change="+4.2%" chartColor="#F7931A" />
         <MarketRow symbol="ETH" name="Ethereum" price="$3,450.00" change="+2.1%" chartColor="#627EEA" />
         <MarketRow symbol="SOL" name="Solana" price="$145.00" change="+8.5%" chartColor="#14F195" />
