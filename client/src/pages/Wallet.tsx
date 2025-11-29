@@ -1,12 +1,19 @@
 import { Navigation, TopBar } from "@/components/Navigation";
 import { PayPairCard } from "@/components/PayPairCard";
 import { Button } from "@/components/ui/button";
-import { Send, ArrowDownLeft, Plus } from "lucide-react";
+import { Send, ArrowDownLeft, ArrowLeftRight, Plus, QrCode } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Wallet() {
+  const actions = [
+    { icon: QrCode, label: "Receive" },
+    { icon: Send, label: "Send" },
+    { icon: ArrowLeftRight, label: "Swap" },
+    { icon: Plus, label: "Buy" },
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-background pb-24">
       <TopBar title="Wallet" />
       
       <div className="max-w-2xl mx-auto px-4 pt-6 space-y-8">
@@ -14,45 +21,66 @@ export default function Wallet() {
         {/* Card Section */}
         <section className="-mx-2 sm:mx-0">
           <PayPairCard />
-          <div className="mt-6 text-center">
-            <div className="text-sm text-gray-500 font-medium mb-1">Total Balance</div>
-            <div className="font-display font-bold text-4xl text-gray-900 tracking-tight">$12,450.00</div>
-            <div className="text-sm text-green-500 font-medium mt-1 flex items-center justify-center gap-1">
+          <div className="mt-8 text-center">
+            <div className="text-sm text-muted-foreground font-medium mb-1">Total Balance</div>
+            <div className="font-display font-bold text-4xl text-foreground tracking-tight">$12,450.00</div>
+            <div className="text-sm text-green-400 font-medium mt-2 flex items-center justify-center gap-1">
               <span>+$240.50 (1.9%)</span>
-              <span className="bg-green-100 text-green-700 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase">Today</span>
+              <span className="bg-green-400/10 text-green-400 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase">Today</span>
             </div>
           </div>
         </section>
 
-        {/* Actions */}
-        <section className="flex gap-4">
-          <Button className="flex-1 h-14 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 rounded-2xl shadow-xs flex flex-col items-center justify-center gap-1">
-            <Send className="w-5 h-5 text-blue-600" />
-            <span className="text-xs font-semibold">Send</span>
-          </Button>
-          <Button className="flex-1 h-14 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 rounded-2xl shadow-xs flex flex-col items-center justify-center gap-1">
-            <ArrowDownLeft className="w-5 h-5 text-blue-600" />
-            <span className="text-xs font-semibold">Request</span>
-          </Button>
-        </section>
-
-        {/* Buy USDC - Main Action */}
+        {/* Main Primary Action */}
         <motion.div 
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
-          <Button className="w-full h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl shadow-lg shadow-blue-600/20 flex items-center justify-between px-6 group">
-            <div className="flex flex-col items-start">
-              <span className="font-bold text-lg">Buy USDC</span>
-              <span className="text-blue-100 text-xs font-medium">Zero fees for first time</span>
-            </div>
-            <div className="bg-white/20 rounded-full p-2 group-hover:bg-white/30 transition-colors">
-              <Plus className="w-6 h-6" />
-            </div>
+          <Button className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-bold text-lg shadow-lg shadow-primary/20">
+            Buy SOL with Cash
           </Button>
         </motion.div>
 
-        {/* Recent Transactions Preview (Optional, but requested to remove from card page in favor of dedicated page, keeping it minimal here if needed or just removing. Instructions said "This page should ONLY include Card, Send/Request, Buy". So I will omit the list here to strictly follow instructions.) */}
+        <motion.div 
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <Button variant="secondary" className="w-full h-14 bg-secondary hover:bg-secondary/80 text-foreground rounded-xl font-semibold text-lg">
+            Deposit Crypto
+          </Button>
+        </motion.div>
+
+        {/* Grid Actions */}
+        <div className="grid grid-cols-4 gap-3">
+          {actions.map((action, i) => (
+            <motion.button
+              key={action.label}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex flex-col items-center gap-2"
+            >
+              <div className="w-16 h-16 rounded-3xl bg-secondary hover:bg-secondary/80 flex items-center justify-center text-primary transition-colors">
+                <action.icon className="w-7 h-7" strokeWidth={2.5} />
+              </div>
+              <span className="text-xs font-medium text-muted-foreground">{action.label}</span>
+            </motion.button>
+          ))}
+        </div>
+
+        {/* Banner */}
+        <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+            <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
+                    S
+                </div>
+                <div className="text-sm font-medium text-white">
+                    Earn up to 8% APY by staking your SOL
+                </div>
+            </div>
+            <button className="text-muted-foreground hover:text-white">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
         
       </div>
 
