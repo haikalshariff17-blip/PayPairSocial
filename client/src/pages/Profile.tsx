@@ -22,44 +22,40 @@ function ProfileLink({ icon: Icon, label, value }: { icon: any, label: string, v
 
 export default function Profile() {
   return (
-    <div className="min-h-screen bg-background pb-20">
-      <TopBar title="Profile" />
-      
-      <div className="p-6 flex flex-col items-center bg-background border-b border-white/5">
-        <Avatar className="w-24 h-24 mb-4 border-4 border-secondary">
-            <AvatarImage src="https://github.com/shadcn.png" />
-            <AvatarFallback>AJ</AvatarFallback>
-        </Avatar>
-        <h2 className="text-xl font-display font-bold text-foreground">Alex Johnson</h2>
-        <p className="text-muted-foreground text-sm">@alexj • PayPair Member</p>
-        
-        <div className="flex gap-8 mt-6 w-full justify-center border-t border-white/5 pt-4">
-            <div className="text-center">
-                <div className="font-bold text-foreground">342</div>
-                <div className="text-xs text-muted-foreground">Following</div>
+      <div className="min-h-screen bg-background pb-20">
+          <TopBar title="Profile" />
+          <div className="p-6 flex flex-col items-center bg-background border-b border-white/5">
+            <Avatar className="w-24 h-24 mb-4 border-4 border-secondary">
+                <AvatarImage src="https://github.com/shadcn.png" />
+                <AvatarFallback>AJ</AvatarFallback>
+            </Avatar>
+            <h2 className="text-xl font-display font-bold text-foreground">Amin H</h2>
+            <p className="text-muted-foreground text-sm">@alexj • PayPair Member</p>
+            
+            <div className="flex gap-8 mt-6 w-full justify-center border-t border-white/5 pt-4">
+                <div className="text-center">
+                    <div className="font-bold text-foreground">342</div>
+                    <div className="text-xs text-muted-foreground">Following</div>
+                </div>
+                <div className="text-center">
+                    <div className="font-bold text-foreground">8.5k</div>
+                    <div className="text-xs text-muted-foreground">Followers</div>
+                </div>
             </div>
-            <div className="text-center">
-                <div className="font-bold text-foreground">8.5k</div>
-                <div className="text-xs text-muted-foreground">Followers</div>
-            </div>
-        </div>
+          </div>
+          <div className="mt-4 bg-background border-y border-white/5">
+            <ProfileLink icon={Settings} label="Account Settings" />
+            <ProfileLink icon={Bell} label="Notifications" value="On" />
+            <ProfileLink icon={Shield} label="Security" />
+            <ProfileLink icon={HelpCircle} label="Help & Support" />
+          </div>
+          <div className="p-6">
+            <Button variant="outline" className="w-full text-red-500 hover:text-red-600 hover:bg-red-500/10 border-red-500/20 bg-transparent">
+                <LogOut className="w-4 h-4 mr-2" />
+                Sign Out
+            </Button>
+          </div>
+          <Navigation />
       </div>
-
-      <div className="mt-4 bg-background border-y border-white/5">
-        <ProfileLink icon={Settings} label="Account Settings" />
-        <ProfileLink icon={Bell} label="Notifications" value="On" />
-        <ProfileLink icon={Shield} label="Security" />
-        <ProfileLink icon={HelpCircle} label="Help & Support" />
-      </div>
-
-      <div className="p-6">
-        <Button variant="outline" className="w-full text-red-500 hover:text-red-600 hover:bg-red-500/10 border-red-500/20 bg-transparent">
-            <LogOut className="w-4 h-4 mr-2" />
-            Sign Out
-        </Button>
-      </div>
-
-      <Navigation />
-    </div>
   );
 }
