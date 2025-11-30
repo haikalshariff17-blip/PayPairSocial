@@ -42,31 +42,31 @@
 }
 
 :root {
-  /* Phantom-inspired Dark Mode Palette */
+  /* Light Mode Palette */
   
-  /* Base: Deep Black/Charcoal */
-  --background: 240 4% 6%; /* #0F0F10 approx */
-  --foreground: 0 0% 100%;
+  /* Base: White/Light Gray */
+  --background: 0 0% 99%; /* #FCFCFC - almost white */
+  --foreground: 240 10% 4%; /* Dark text */
 
-  /* Card: Slightly lighter dark */
-  --card: 240 4% 10%; /* #1C1C1E */
-  --card-foreground: 0 0% 100%;
+  /* Card: Light Gray */
+  --card: 0 0% 100%; /* White */
+  --card-foreground: 240 10% 4%; /* Dark text */
 
   /* Popover */
-  --popover: 240 4% 12%;
-  --popover-foreground: 0 0% 100%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 4%;
 
   /* Primary: Vivid Blue */
-  --primary: 221 83% 53%; /* #175CD3 approx, bright blue */
+  --primary: 221 83% 53%; /* #175CD3 - keep the bright blue */
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary: Dark Grey for icon buttons */
-  --secondary: 240 4% 16%;
-  --secondary-foreground: 0 0% 100%;
+  /* Secondary: Light Gray for icon buttons */
+  --secondary: 0 0% 95%; /* Light gray */
+  --secondary-foreground: 240 10% 4%; /* Dark text */
 
-  /* Muted: Gray */
-  --muted: 240 4% 16%;
-  --muted-foreground: 240 5% 60%;
+  /* Muted: Light Gray */
+  --muted: 240 4% 90%;
+  --muted-foreground: 240 5% 45%;
 
   /* Accent: Darker Blue for gradients */
   --accent: 221 83% 40%; 
@@ -76,18 +76,18 @@
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 240 4% 16%;
-  --input: 240 4% 16%;
+  --border: 240 4% 90%;
+  --input: 240 4% 90%;
   --ring: 255 100% 80%;
   
   --radius: 1rem;
 }
 
-/* No separate light mode for now, enforcing dark aesthetic as requested */
+/* Light mode as default */
 .dark {
-  --background: 240 4% 6%;
-  --foreground: 0 0% 100%;
-  /* ... (same as root, just ensuring consistency if class is applied) */
+  --background: 0 0% 99%;
+  --foreground: 240 10% 4%;
+  /* ... light mode for consistency */
 }
 
 @layer base {
@@ -104,14 +104,14 @@
 
 @layer utilities {
   .glass-panel {
-    @apply bg-black/80 backdrop-blur-md border border-white/10 shadow-sm;
+    @apply bg-white/80 backdrop-blur-md border border-gray-200 shadow-sm;
   }
   
   .glass-card {
-    @apply bg-[#1C1C1E]/80 backdrop-blur-md border border-white/5 shadow-sm;
+    @apply bg-white/80 backdrop-blur-md border border-gray-100 shadow-sm;
   }
 
   .text-gradient-primary {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-[#BFA5FF] to-[#9F8BFF];
+    @apply bg-clip-text text-transparent bg-linear-to-r from-[#175CD3] to-[#1147A3];
   }
 }
