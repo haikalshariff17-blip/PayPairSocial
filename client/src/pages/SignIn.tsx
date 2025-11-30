@@ -43,7 +43,7 @@ export default function SignIn() {
           </Button>
           <Button 
             variant="secondary"
-            className="w-full h-14 bg-secondary hover:bg-secondary/80 text-foreground font-semibold"
+            className="w-full h-14 bg-[#7d7d7dcc] hover:bg-secondary/80 text-foreground font-semibold"
           >
             Create an account
           </Button>
