@@ -5,7 +5,7 @@ import { Settings, Bell, Shield, HelpCircle, LogOut, ChevronRight } from "lucide
 
 function ProfileLink({ icon: Icon, label, value }: { icon: any, label: string, value?: string }) {
     return (
-        <button className="w-full flex items-center justify-between p-4 bg-background hover:bg-secondary/20 border-b border-white/5 last:border-0 transition-colors">
+        <button className="w-full flex items-center justify-between p-4 bg-background hover:bg-secondary/20 border-b border-gray-200 last:border-0 transition-colors">
             <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
                     <Icon className="w-4 h-4" />
@@ -24,7 +24,7 @@ export default function Profile() {
   return (
       <div className="min-h-screen bg-background pb-20">
           <TopBar title="Profile" />
-          <div className="p-6 flex flex-col items-center bg-background border-b border-white/5">
+          <div className="p-6 flex flex-col items-center bg-background border-b border-gray-200">
             <Avatar className="w-24 h-24 mb-4 border-4 border-secondary">
                 <AvatarImage src="https://github.com/shadcn.png" />
                 <AvatarFallback>AJ</AvatarFallback>
@@ -32,7 +32,7 @@ export default function Profile() {
             <h2 className="text-xl font-display font-bold text-foreground">Amin H</h2>
             <p className="text-muted-foreground text-sm">@aminh• PayPair Member</p>
             
-            <div className="flex gap-8 mt-6 w-full justify-center border-t border-white/5 pt-4">
+            <div className="flex gap-8 mt-6 w-full justify-center border-t border-gray-200 pt-4">
                 <div className="text-center">
                     <div className="font-bold text-foreground">342</div>
                     <div className="text-xs text-muted-foreground">Following</div>
@@ -43,7 +43,7 @@ export default function Profile() {
                 </div>
             </div>
           </div>
-          <div className="mt-4 bg-background border-y border-white/5">
+          <div className="mt-4 bg-background border-y border-gray-200">
             <ProfileLink icon={Settings} label="Account Settings" />
             <ProfileLink icon={Bell} label="Notifications" value="On" />
             <ProfileLink icon={Shield} label="Security" />

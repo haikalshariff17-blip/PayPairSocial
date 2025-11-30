@@ -12,7 +12,7 @@ function MarketRow({ symbol, name, price, change, chartColor }: { symbol: string
   const isPositive = change.startsWith("+");
   
   return (
-    <div className="flex items-center justify-between p-6 border-b border-white/5 hover:bg-secondary/30 transition-colors flex-1">
+    <div className="flex items-center justify-between p-6 border-b border-gray-200 hover:bg-secondary/30 transition-colors flex-1">
       <div className="flex items-center gap-4 w-1/3">
         <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center font-bold text-muted-foreground text-sm">
             {symbol[0]}

@@ -69,7 +69,7 @@ export default function Wallet() {
 
         {/* Recent Transactions */}
         <div className="space-y-2">
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">
                 CB
@@ -85,7 +85,7 @@ export default function Wallet() {
             </div>
           </div>
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold text-sm">
                 ☕
@@ -101,7 +101,7 @@ export default function Wallet() {
             </div>
           </div>
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold text-sm">
                 🍔
@@ -117,7 +117,7 @@ export default function Wallet() {
             </div>
           </div>
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
                 🍕
@@ -133,7 +133,7 @@ export default function Wallet() {
             </div>
           </div>
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm">
                 AS
@@ -149,7 +149,7 @@ export default function Wallet() {
             </div>
           </div>
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-white/5">
+          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold text-sm">
                 🍜

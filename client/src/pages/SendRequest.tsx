@@ -11,13 +11,13 @@ export default function SendRequest() {
 
       <div className="p-4">
         <Tabs defaultValue="send" className="w-full">
-          <TabsList className="w-full grid grid-cols-2 h-12 bg-secondary p-1 rounded-xl border border-white/5 shadow-xs mb-6">
+          <TabsList className="w-full grid grid-cols-2 h-12 bg-secondary p-1 rounded-xl border border-gray-200 shadow-xs mb-6">
             <TabsTrigger value="send" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground">Send</TabsTrigger>
             <TabsTrigger value="request" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-muted-foreground">Request</TabsTrigger>
           </TabsList>
           
           <TabsContent value="send" className="space-y-6">
-            <div className="bg-secondary/30 p-6 rounded-2xl border border-white/5 shadow-sm flex flex-col items-center justify-center py-10">
+            <div className="bg-secondary/30 p-6 rounded-2xl border border-gray-200 shadow-sm flex flex-col items-center justify-center py-10">
                 <div className="text-muted-foreground text-sm font-medium mb-2">Enter Amount</div>
                 <div className="flex items-baseline justify-center text-5xl font-display font-bold text-foreground tracking-tight">
                     <span className="text-3xl text-muted-foreground mr-1">$</span>
@@ -45,14 +45,14 @@ export default function SendRequest() {
           </TabsContent>
 
           <TabsContent value="request" className="space-y-6">
-            <div className="bg-secondary/30 p-8 rounded-2xl border border-white/5 shadow-sm flex flex-col items-center text-center">
+            <div className="bg-secondary/30 p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col items-center text-center">
                 <div className="w-48 h-48 bg-white rounded-xl mb-6 flex items-center justify-center text-black">
                     <QrCode className="w-24 h-24" />
                 </div>
                 <h3 className="font-bold text-foreground text-lg mb-1">@alexj</h3>
                 <p className="text-muted-foreground text-sm mb-6">Scan to pay me</p>
                 
-                <div className="flex items-center gap-2 bg-secondary px-4 py-3 rounded-lg w-full border border-white/5">
+                <div className="flex items-center gap-2 bg-secondary px-4 py-3 rounded-lg w-full border border-gray-200">
                     <code className="flex-1 text-xs text-muted-foreground truncate">0x71C...9A23</code>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary">
                         <Copy className="w-4 h-4" />

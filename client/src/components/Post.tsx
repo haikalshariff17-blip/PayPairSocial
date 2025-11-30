@@ -16,9 +16,9 @@ interface PostProps {
 
 export function Post({ author, handle, avatar, content, time, likes, comments, reposts, image }: PostProps) {
   return (
-    <div className="p-4 border-b border-white/5 hover:bg-secondary/30 transition-colors">
+    <div className="p-4 border-b border-gray-200 hover:bg-secondary/30 transition-colors">
       <div className="flex gap-3">
-        <Avatar className="h-10 w-10 border border-white/10">
+        <Avatar className="h-10 w-10 border border-gray-300">
           <AvatarImage src={avatar} />
           <AvatarFallback>{author[0]}</AvatarFallback>
         </Avatar>
@@ -31,12 +31,12 @@ export function Post({ author, handle, avatar, content, time, likes, comments, r
             <span className="text-muted-foreground text-xs whitespace-nowrap">{time}</span>
           </div>
           
-          <p className="text-sm text-gray-300 mt-1 leading-normal whitespace-pre-wrap">
+          <p className="text-sm text-foreground mt-1 leading-normal whitespace-pre-wrap">
             {content}
           </p>
 
           {image && (
-            <div className="mt-3 rounded-xl overflow-hidden border border-white/10">
+            <div className="mt-3 rounded-xl overflow-hidden border border-gray-200">
               <img src={image} alt="Post content" className="w-full h-auto object-cover max-h-64" />
             </div>
           )}

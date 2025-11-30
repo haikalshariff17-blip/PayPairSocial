@@ -8,7 +8,7 @@ export default function Transactions() {
     <div className="min-h-screen bg-background pb-20">
       <TopBar title="Transactions" />
       
-      <div className="bg-background sticky top-[73px] z-30 border-b border-white/5 px-4 py-3">
+      <div className="bg-background sticky top-[73px] z-30 border-b border-gray-200 px-4 py-3">
         <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input placeholder="Search transactions" className="pl-9 bg-secondary border-transparent text-foreground placeholder:text-muted-foreground" />
@@ -29,7 +29,7 @@ export default function Transactions() {
         <TransactionRow type="outgoing" amount="45.00" currency="USDC" counterparty="Uber" date="Nov 27" />
         <TransactionRow type="outgoing" amount="120.00" currency="USDC" counterparty="Amazon" date="Nov 27" />
         
-        <div className="px-4 py-3 bg-gray-50/50 text-xs font-semibold text-gray-500 uppercase tracking-wider sticky top-[110px]">
+        <div className="px-4 py-3 bg-secondary/30 text-xs font-semibold text-muted-foreground uppercase tracking-wider sticky top-[110px]">
             November 26
         </div>
         <TransactionRow type="incoming" amount="50.00" currency="USDC" counterparty="Bob Jones" date="Nov 26" />

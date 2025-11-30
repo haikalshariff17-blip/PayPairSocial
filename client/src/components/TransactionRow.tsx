@@ -14,7 +14,7 @@ export function TransactionRow({ type, amount, currency, counterparty, date, sta
   const isIncoming = type === "incoming";
   
   return (
-    <div className="flex items-center justify-between p-4 border-b border-white/5 last:border-0 hover:bg-secondary/20 transition-colors">
+    <div className="flex items-center justify-between p-4 border-b border-gray-200 last:border-0 hover:bg-secondary/20 transition-colors">
       <div className="flex items-center gap-3">
         <div className={cn(
           "w-10 h-10 rounded-full flex items-center justify-center",

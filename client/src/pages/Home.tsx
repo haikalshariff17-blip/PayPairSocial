@@ -9,7 +9,7 @@ export default function Home() {
     <div className="min-h-screen bg-background pb-20">
       <TopBar title="Timeline" />
       
-      <div className="sticky top-[73px] z-30 bg-background/90 backdrop-blur-sm border-b border-white/5 px-4 py-2">
+      <div className="sticky top-[73px] z-30 bg-background/90 backdrop-blur-sm border-b border-gray-200 px-4 py-2">
         <Tabs defaultValue="all" className="w-full">
           <TabsList className="w-full bg-secondary p-1 rounded-lg h-9">
             <TabsTrigger value="all" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs text-muted-foreground">All</TabsTrigger>
@@ -20,7 +20,7 @@ export default function Home() {
       </div>
 
       <div className="max-w-md mx-auto bg-background min-h-[calc(100vh-110px)]">
-        <div className="p-4 border-b border-white/5">
+        <div className="p-4 border-b border-gray-200">
            <div className="flex gap-3">
              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">You</div>
              <div className="flex-1 bg-secondary rounded-2xl px-4 py-2.5 text-muted-foreground text-sm cursor-text">
