@@ -116,7 +116,7 @@ export default function Wallet() {
             </div>
           </div>
 
-          <div className="rounded-2xl p-4 flex items-center justify-between border border-gray-200 bg-[#000000]">
+          <div className="rounded-2xl p-4 flex items-center justify-between border border-gray-200 bg-[#000000] font-bold">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
                 🍕
