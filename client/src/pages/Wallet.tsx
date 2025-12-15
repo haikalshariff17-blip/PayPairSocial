@@ -127,7 +127,7 @@ export default function Wallet() {
               </div>
             </div>
             <div className="text-right">
-              <div className="font-semibold text-sm text-foreground">-32.00</div>
+              <div className="font-semibold text-sm text-[#ffffff]">-32.00</div>
               <div className="text-xs text-muted-foreground">USDC</div>
             </div>
           </div>
