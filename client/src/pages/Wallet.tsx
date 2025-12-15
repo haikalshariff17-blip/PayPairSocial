@@ -15,7 +15,6 @@ export default function Wallet() {
   return (
     <div className="min-h-screen bg-background pb-24">
       <TopBar title="Wallet" />
-      
       <div className="max-w-2xl mx-auto px-4 pt-6 space-y-8">
         
         {/* Card Section */}
@@ -117,7 +116,7 @@ export default function Wallet() {
             </div>
           </div>
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
+          <div className="rounded-2xl p-4 flex items-center justify-between border border-gray-200 bg-[#000000b5]">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
                 🍕
@@ -167,7 +166,6 @@ export default function Wallet() {
         </div>
         
       </div>
-
       <Navigation />
     </div>
   );
