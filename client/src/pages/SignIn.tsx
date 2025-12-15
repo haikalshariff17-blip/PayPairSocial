@@ -42,8 +42,7 @@ export default function SignIn() {
             Connect Wallet
           </Button>
           <Button 
-            variant="secondary"
-            className="w-full h-14 bg-[#7d7d7dcc] hover:bg-secondary/80 text-foreground font-semibold"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-secondary-border min-h-9 px-4 py-2 w-full h-14 hover:bg-secondary/80 text-foreground font-semibold bg-[#7d7d7dcc]"
           >
             Create an account
           </Button>

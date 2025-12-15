@@ -44,8 +44,8 @@
 :root {
   /* Light Mode Palette */
   
-  /* Base: White/Light Gray */
-  --background: 0 0% 99%; /* #FCFCFC - almost white */
+  /* Base: Light Gray */
+  --background: 0 0% 95%; /* #F2F2F2 - Light Gray Base */
   --foreground: 240 10% 4%; /* Dark text */
 
   /* Card: Light Gray */
