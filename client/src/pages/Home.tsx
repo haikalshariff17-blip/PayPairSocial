@@ -7,6 +7,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 import avatarCozomo from '@assets/IMG_5005_1767038848058.jpg';
 import avatarVitalik from '@assets/IMG_5006_1767039162805.PNG';
+import ethImage from '@assets/669f0c2991541075936aa5b8_What_is_ETH__1767039411155.png';
 
 export default function Home() {
   return (
@@ -48,6 +49,7 @@ export default function Home() {
               avatar={avatarVitalik}
               time="4h"
               content="Ethereum's data availability layer is scaling faster than expected. The blob market is stabilizing and L2 fees are at all-time lows."
+              image={ethImage}
               likes={5200}
               comments={890}
               reposts={1200}
