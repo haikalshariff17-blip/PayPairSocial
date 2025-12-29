@@ -122,7 +122,7 @@ export default function Wallet() {
                 🍕
               </div>
               <div className="text-sm font-medium text-foreground">
-                <div className="text-[#ffffff]">Dinner - Pizza Palace</div>
+                <div className="text-[#000000]">Dinner - Pizza Palace</div>
                 <div className="text-xs text-muted-foreground">2 days ago</div>
               </div>
             </div>
