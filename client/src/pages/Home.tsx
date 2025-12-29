@@ -8,7 +8,6 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import avatarCozomo from '@assets/IMG_5005_1767038848058.jpg';
 import avatarVitalik from '@assets/IMG_5006_1767039162805.PNG';
 import ethImage from '@assets/669f0c2991541075936aa5b8_What_is_ETH__1767039411155.png';
-import userAvatar from '@assets/IMG_1281_1767039766653.heic';
 
 export default function Home() {
   return (
@@ -27,7 +26,7 @@ export default function Home() {
           <TabsContent value="all" className="mt-0">
             <div className="p-4 border-b border-gray-200">
               <div className="flex gap-3">
-                <img src={userAvatar} alt="You" className="w-10 h-10 rounded-full object-cover" />
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">You</div>
                 <div className="flex-1 bg-secondary rounded-2xl px-4 py-2.5 text-muted-foreground text-sm cursor-text">What's top of mind? </div>
               </div>
             </div>
