@@ -6,6 +6,7 @@ interface PostProps {
   author: string;
   handle: string;
   avatar: string;
+  badge?: string;
   content: string;
   time: string;
   likes: number;
@@ -14,7 +15,7 @@ interface PostProps {
   image?: string;
 }
 
-export function Post({ author, handle, avatar, content, time, likes, comments, reposts, image }: PostProps) {
+export function Post({ author, handle, avatar, badge, content, time, likes, comments, reposts, image }: PostProps) {
   return (
     <div className="p-4 border-b border-gray-200 hover:bg-secondary/30 transition-colors">
       <div className="flex gap-3">
@@ -26,6 +27,11 @@ export function Post({ author, handle, avatar, content, time, likes, comments, r
           <div className="flex items-baseline justify-between">
             <div className="flex items-center gap-1.5 overflow-hidden">
               <span className="font-bold text-sm text-foreground truncate">{author}</span>
+              {badge && (
+                <span className="text-[10px] font-bold text-white bg-orange-600 px-1.5 py-0.5 rounded-sm whitespace-nowrap">
+                  {badge}
+                </span>
+              )}
               <span className="text-muted-foreground text-xs truncate">{handle}</span>
             </div>
             <span className="text-muted-foreground text-xs whitespace-nowrap">{time}</span>

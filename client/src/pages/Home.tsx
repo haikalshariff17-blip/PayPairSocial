@@ -31,7 +31,8 @@ export default function Home() {
             </div>
 
             <Post 
-              author="SME 2025"
+              author="AMIN H"
+              badge="SME '26"
               handle="@SME2025"
               avatar="https://github.com/shadcn.png" // placeholder
               time="2h"
