@@ -22,7 +22,7 @@ export default function Wallet() {
           <PayPairCard />
           <div className="mt-8 text-center">
             <div className="text-lg text-muted-foreground font-medium mb-1">Total Balance</div>
-            <div className="font-display font-bold text-6xl text-foreground tracking-tight">$12,450.00</div>
+            <div className="font-display font-bold text-6xl text-foreground tracking-tight mt-[15px] mb-[15px]">****</div>
             <div className="text-sm text-green-400 font-medium mt-2 flex items-center justify-center gap-1">
               <span>+$240.50 (1.9%)</span>
               <span className="bg-green-400/10 text-green-400 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase">Today</span>
