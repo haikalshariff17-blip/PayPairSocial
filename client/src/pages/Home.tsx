@@ -9,7 +9,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background pb-20">
       <TopBar title="Timeline" />
-      
       <Tabs defaultValue="all" className="w-full">
         <div className="sticky top-[73px] z-30 bg-background/90 backdrop-blur-sm border-b border-gray-200 px-4 py-2">
           <TabsList className="w-full bg-secondary p-1 rounded-lg h-9">
@@ -24,9 +23,7 @@ export default function Home() {
             <div className="p-4 border-b border-gray-200">
               <div className="flex gap-3">
                 <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">You</div>
-                <div className="flex-1 bg-secondary rounded-2xl px-4 py-2.5 text-muted-foreground text-sm cursor-text">
-                  What's happening in crypto?
-                </div>
+                <div className="flex-1 bg-secondary rounded-2xl px-4 py-2.5 text-muted-foreground text-sm cursor-text">What's top of mind? </div>
               </div>
             </div>
 
@@ -123,7 +120,6 @@ export default function Home() {
           </TabsContent>
         </div>
       </Tabs>
-
       <Navigation />
     </div>
   );
