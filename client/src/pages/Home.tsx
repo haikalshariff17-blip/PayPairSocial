@@ -33,7 +33,7 @@ export default function Home() {
             <Post 
               author="AMIN H"
               badge="SME '26"
-              handle="@SME2025"
+              handle="@AMINH"
               avatar="https://github.com/shadcn.png" // placeholder
               time="2h"
               content="Ethereum's roadmap is centering around rollups. The next phase will be crucial for scalability."
