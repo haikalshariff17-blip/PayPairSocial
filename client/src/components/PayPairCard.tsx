@@ -5,7 +5,7 @@ import cardImage from '@assets/newcard_1767022869159.png';
 
 export function PayPairCard() {
   return (
-    <div className="w-full perspective-1000">
+    <div className="w-full perspective-1000 scale-[1.5] origin-top mb-24 mt-8">
       <motion.div 
         initial={{ rotateY: 10, opacity: 0 }}
         animate={{ rotateY: 0, opacity: 1 }}
