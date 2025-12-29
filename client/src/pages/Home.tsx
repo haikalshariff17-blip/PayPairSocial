@@ -6,6 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 import avatarCozomo from '@assets/IMG_5005_1767038848058.jpg';
+import avatarVitalik from '@assets/IMG_5006_1767039162805.PNG';
 
 export default function Home() {
   return (
@@ -42,15 +43,14 @@ export default function Home() {
             />
 
             <Post 
-              author="Bitcoin Archive"
-              handle="@BTC_Archive"
-              avatar="https://github.com/shadcn.png"
+              author="vitalkik.eth"
+              handle="@vitalkik"
+              avatar={avatarVitalik}
               time="4h"
-              content="Bitcoin just broke $98k! 🚀 The momentum is undeniable."
+              content="Ethereum's data availability layer is scaling faster than expected. The blob market is stabilizing and L2 fees are at all-time lows."
               likes={5200}
               comments={890}
               reposts={1200}
-              image="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=2069&auto=format&fit=crop"
             />
 
             <Post 
