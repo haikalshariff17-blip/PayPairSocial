@@ -15,7 +15,7 @@ export default function Home() {
           <TabsList className="w-full bg-secondary p-1 rounded-lg h-9">
             <TabsTrigger value="all" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs text-muted-foreground">All</TabsTrigger>
             <TabsTrigger value="following" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs text-muted-foreground">Following</TabsTrigger>
-            <TabsTrigger value="popular" className="flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs text-muted-foreground">Popular</TabsTrigger>
+            <TabsTrigger value="popular" className="inline-flex items-center justify-center whitespace-nowrap px-3 py-1 ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 flex-1 text-xs font-medium rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs bg-[#080606] text-[#ffffff]">Popular</TabsTrigger>
           </TabsList>
         </div>
 
