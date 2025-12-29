@@ -90,7 +90,7 @@ export default function Home() {
             <TrendingTopic 
               author="Elaine L."
               avatar="https://github.com/shadcn.png"
-              badge="Elite '25"
+              badge="SME '26"
               stats={{ friends: 24, reviews: 100, photos: 263 }}
               rating={5}
               time="1 month ago"
