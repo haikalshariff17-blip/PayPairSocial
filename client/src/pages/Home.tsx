@@ -30,8 +30,8 @@ export default function Home() {
         </div>
 
         <Post 
-          author="Vitalik Buterin"
-          handle="@VitalikButerin"
+          author="SME 2025"
+          handle="@SME2025"
           avatar="https://github.com/shadcn.png" // placeholder
           time="2h"
           content="Ethereum's roadmap is centering around rollups. The next phase will be crucial for scalability."
