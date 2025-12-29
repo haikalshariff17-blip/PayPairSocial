@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import logo from '@assets/blue-log-_1764383269273.png';
 
-import logo3 from "@assets/logo3.png";
+import logo3 from "@assets/targeted_element_1767020264215.png";
 
 export function Navigation() {
   const [location] = useLocation();
