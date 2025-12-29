@@ -46,7 +46,7 @@ export function TopBar({ title, showBack = false }: { title?: string, showBack?:
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-gray-200 px-4 py-4 flex items-center justify-between pt-[1px] pb-[1px]">
       <div className="flex items-center gap-2">
-        <img src={logo3} alt="PayPair" className="h-24 w-auto" />
+        <img src={logo} alt="PayPair" className="h-24 w-auto" />
       </div>
       <div className="flex gap-4 text-foreground">
         <button className="hover:bg-secondary rounded-full p-1 transition-colors">
