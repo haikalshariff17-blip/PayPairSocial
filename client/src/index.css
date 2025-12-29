@@ -56,8 +56,8 @@
   --popover: 0 0% 100%;
   --popover-foreground: 240 10% 4%;
 
-  /* Primary: Vivid Blue */
-  --primary: 221 83% 53%; /* #175CD3 - keep the bright blue */
+  /* Primary: Black/Dark Grey */
+  --primary: 0 0% 9%; /* #171717 - Black/Dark Grey */
   --primary-foreground: 0 0% 100%;
 
   /* Secondary: Light Gray for icon buttons */
@@ -68,8 +68,8 @@
   --muted: 240 4% 90%;
   --muted-foreground: 240 5% 35%;
 
-  /* Accent: Darker Blue for gradients */
-  --accent: 221 83% 40%; 
+  /* Accent: Dark Grey */
+  --accent: 0 0% 20%; 
   --accent-foreground: 0 0% 100%;
 
   /* Destructive */
@@ -112,6 +112,6 @@
   }
 
   .text-gradient-primary {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-[#175CD3] to-[#1147A3];
+    @apply bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600;
   }
 }
