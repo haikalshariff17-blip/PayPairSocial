@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import cardImage from '@assets/newcard_1767022869159.png';
+import cardImage from '@assets/2_1767023715292.png';
 
 
 
