@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
-import logo from '@assets/targeted_element_1767020264215.png';
+import logo from '@assets/targeted_element_1767020564440.png';
 import { Button } from "@/components/ui/button";
 
 import paypairlogo from "@assets/paypairlogo.png";
