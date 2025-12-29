@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
+import avatarCozomo from '@assets/IMG_5005_1767038848058.jpg';
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -28,10 +30,10 @@ export default function Home() {
             </div>
 
             <Post 
-              author="AMIN H"
+              author="Cozomo de'Medici"
               badge="SME '26"
-              handle="@AMINH"
-              avatar="https://github.com/shadcn.png" // placeholder
+              handle="@CozomoMedici"
+              avatar={avatarCozomo}
               time="2h"
               content="Ethereum's roadmap is centering around rollups. The next phase will be crucial for scalability."
               likes={2400}
