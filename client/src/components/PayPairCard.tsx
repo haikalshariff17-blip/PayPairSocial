@@ -12,7 +12,7 @@ export function PayPairCard() {
         transition={{ duration: 0.8, type: "spring" }}
         className="relative rounded-2xl shadow-xl aspect-[1.58/1] flex flex-col justify-between"
       >
-        <img src={cardImage} alt="PayPair Card" className="w-full h-full object-contain rounded-2xl" />
+        <img src={cardImage} alt="PayPair Card" className="w-full h-full object-contain rounded-2xl mt-[-39px] mb-[-39px] ml-[0px] mr-[0px] pl-[-1px] pr-[-1px]" />
       </motion.div>
     </div>
   );
