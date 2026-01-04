@@ -4,13 +4,42 @@ import { TrendingTopic } from "@/components/TrendingTopic";
 import { motion } from "framer-motion";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { useQuery } from "@tanstack/react-query";
+import { formatDistanceToNow } from "date-fns";
 
-import avatarCozomo from '@assets/IMG_5005_1767038848058.jpg';
-import avatarVitalik from '@assets/IMG_5006_1767039162805.PNG';
-import ethImage from '@assets/669f0c2991541075936aa5b8_What_is_ETH__1767039411155.png';
 import userAvatar from '@assets/Screen_Shot_2025-12-29_at_3.26.47_PM_1767040012655.png';
 
+interface PostWithUser {
+  id: string;
+  content: string;
+  image: string | null;
+  likes: number;
+  comments: number;
+  reposts: number;
+  createdAt: string;
+  user: {
+    id: string;
+    username: string;
+    displayName: string;
+    avatar: string | null;
+    bio: string | null;
+  };
+}
+
+async function fetchPosts(): Promise<PostWithUser[]> {
+  const response = await fetch("/api/posts");
+  if (!response.ok) {
+    throw new Error("Failed to fetch posts");
+  }
+  return response.json();
+}
+
 export default function Home() {
+  const { data: posts, isLoading } = useQuery({
+    queryKey: ["posts"],
+    queryFn: fetchPosts,
+  });
+
   return (
     <div className="min-h-screen bg-background pb-20">
       <TopBar title="Timeline" />
@@ -32,51 +61,31 @@ export default function Home() {
               </div>
             </div>
 
-            <Post 
-              author="Cozomo de'Medici"
-              badge="SME '26"
-              handle="@CozomoMedici"
-              avatar={avatarCozomo}
-              time="2h"
-              content="Ethereum's roadmap is centering around rollups. The next phase will be crucial for scalability."
-              likes={2400}
-              comments={182}
-              reposts={540}
-            />
-
-            <Post 
-              author="vitalkik.eth"
-              handle="@vitalkik"
-              avatar={avatarVitalik}
-              time="4h"
-              content="Ethereum's data availability layer is scaling faster than expected. The blob market is stabilizing and L2 fees are at all-time lows."
-              image={ethImage}
-              likes={5200}
-              comments={890}
-              reposts={1200}
-            />
-
-            <Post 
-              author="Solana Legend"
-              handle="@SolanaLegend"
-              avatar="https://github.com/shadcn.png"
-              time="5h"
-              content="Just shipped a new feature for my dApp. Transaction speeds are looking instant."
-              likes={850}
-              comments={45}
-              reposts={120}
-            />
-            
-            <Post 
-              author="PayPair Official"
-              handle="@paypair"
-              avatar="https://github.com/shadcn.png"
-              time="1d"
-              content="Welcome to the future of social finance. We're live! 💙"
-              likes={10000}
-              comments={2000}
-              reposts={5000}
-            />
+            {isLoading ? (
+              <div className="p-8 text-center text-muted-foreground text-sm">
+                Loading posts...
+              </div>
+            ) : posts && posts.length > 0 ? (
+              posts.map((post) => (
+                <Post 
+                  key={post.id}
+                  author={post.user.displayName}
+                  handle={`@${post.user.username}`}
+                  avatar={post.user.avatar || "https://github.com/shadcn.png"}
+                  time={formatDistanceToNow(new Date(post.createdAt), { addSuffix: false })}
+                  content={post.content}
+                  image={post.image || undefined}
+                  likes={post.likes}
+                  comments={post.comments}
+                  reposts={post.reposts}
+                  badge={post.user.bio || undefined}
+                />
+              ))
+            ) : (
+              <div className="p-8 text-center text-muted-foreground text-sm">
+                No posts yet.
+              </div>
+            )}
           </TabsContent>
 
           <TabsContent value="following" className="mt-0">

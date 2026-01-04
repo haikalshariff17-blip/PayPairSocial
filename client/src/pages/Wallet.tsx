@@ -3,8 +3,45 @@ import { PayPairCard } from "@/components/PayPairCard";
 import { Button } from "@/components/ui/button";
 import { Send, ArrowDownLeft, ArrowLeftRight, Plus, QrCode } from "lucide-react";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
+import { useUser } from "@/lib/user-context";
+import { formatDistanceToNow } from "date-fns";
+
+interface Transaction {
+  id: string;
+  type: string;
+  amount: string;
+  description: string;
+  emoji: string | null;
+  recipient: string | null;
+  createdAt: string;
+}
+
+interface WalletData {
+  wallet: {
+    id: string;
+    balance: string;
+    currency: string;
+  };
+  transactions: Transaction[];
+}
+
+async function fetchWallet(userId: string): Promise<WalletData> {
+  const response = await fetch(`/api/wallet/${userId}`);
+  if (!response.ok) {
+    throw new Error("Failed to fetch wallet");
+  }
+  return response.json();
+}
 
 export default function Wallet() {
+  const { user } = useUser();
+  const { data: walletData, isLoading } = useQuery({
+    queryKey: ["wallet", user?.id],
+    queryFn: () => fetchWallet(user!.id),
+    enabled: !!user,
+  });
+
   const actions = [
     { icon: QrCode, label: "Receive" },
     { icon: Send, label: "Send" },
@@ -12,25 +49,28 @@ export default function Wallet() {
     { icon: Plus, label: "Buy" },
   ];
 
+  const balance = walletData?.wallet.balance || "0";
+  const todayGain = "240.50";
+
   return (
     <div className="min-h-screen bg-background pb-24">
       <TopBar title="Wallet" />
       <div className="max-w-2xl mx-auto px-4 pt-6 space-y-8">
         
-        {/* Card Section */}
         <section className="-mx-2 sm:mx-0">
           <PayPairCard />
           <div className="mt-8 text-center">
             <div className="text-lg text-muted-foreground font-medium mb-1">Total Balance</div>
-            <div className="font-display font-bold text-6xl text-foreground tracking-tight mt-[15px] mb-[15px]">****</div>
+            <div className="font-display font-bold text-6xl text-foreground tracking-tight mt-[15px] mb-[15px]">
+              {isLoading ? "****" : `$${parseFloat(balance).toFixed(2)}`}
+            </div>
             <div className="text-sm text-green-400 font-medium mt-2 flex items-center justify-center gap-1">
-              <span className="text-[15px] mt-[-8px] mb-[-8px]">+$240.50 (1.9%)</span>
+              <span className="text-[15px] mt-[-8px] mb-[-8px]">+${todayGain} (1.9%)</span>
               <span className="bg-green-400/10 text-green-400 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase">Today</span>
             </div>
           </div>
         </section>
 
-        {/* Main Primary Action */}
         <motion.div 
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -49,7 +89,6 @@ export default function Wallet() {
           </Button>
         </motion.div>
 
-        {/* Grid Actions */}
         <div className="grid grid-cols-4 gap-3">
           {actions.map((action, i) => (
             <motion.button
@@ -66,103 +105,52 @@ export default function Wallet() {
           ))}
         </div>
 
-        {/* Recent Transactions */}
         <div className="space-y-2">
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">
-                CB
-              </div>
-              <div className="text-sm font-medium text-foreground">
-                <div>Received 250 USDC from Coinbase</div>
-                <div className="text-xs text-muted-foreground">Today</div>
-              </div>
+          {isLoading ? (
+            <div className="p-8 text-center text-muted-foreground text-sm">
+              Loading transactions...
             </div>
-            <div className="text-right">
-              <div className="font-semibold text-sm text-primary">+250.00</div>
-              <div className="text-xs text-muted-foreground">USDC</div>
-            </div>
-          </div>
+          ) : walletData?.transactions && walletData.transactions.length > 0 ? (
+            walletData.transactions.map((tx) => {
+              const isCredit = tx.type === "credit";
+              const timeAgo = formatDistanceToNow(new Date(tx.createdAt), { addSuffix: false });
+              
+              const emojiMap: Record<string, { emoji: string; bg: string; text: string }> = {
+                "CB": { emoji: "CB", bg: "bg-primary/20", text: "text-primary" },
+                "☕": { emoji: "☕", bg: "bg-orange-500/20", text: "text-orange-400" },
+                "🍔": { emoji: "🍔", bg: "bg-green-500/20", text: "text-green-400" },
+                "🍕": { emoji: "🍕", bg: "bg-red-500/20", text: "text-red-400" },
+                "🍜": { emoji: "🍜", bg: "bg-yellow-500/20", text: "text-yellow-400" },
+              };
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold text-sm">
-                ☕
-              </div>
-              <div className="text-sm font-medium text-foreground">
-                <div>Coffee at Brew Haven</div>
-                <div className="text-xs text-muted-foreground">Today</div>
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="font-semibold text-sm text-foreground">-5.75</div>
-              <div className="text-xs text-muted-foreground">USDC</div>
-            </div>
-          </div>
+              const displayEmoji = tx.emoji || (tx.recipient ? tx.recipient.substring(0, 2).toUpperCase() : "TX");
+              const emojiStyle = emojiMap[displayEmoji] || { emoji: displayEmoji, bg: "bg-blue-500/20", text: "text-blue-400" };
 
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold text-sm">
-                🍔
-              </div>
-              <div className="text-sm font-medium text-foreground">
-                <div>Lunch at The Grill</div>
-                <div className="text-xs text-muted-foreground">Yesterday</div>
-              </div>
+              return (
+                <div key={tx.id} className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-full ${emojiStyle.bg} flex items-center justify-center ${emojiStyle.text} font-bold text-sm`}>
+                      {emojiStyle.emoji}
+                    </div>
+                    <div className="text-sm font-medium text-foreground">
+                      <div>{tx.description}</div>
+                      <div className="text-xs text-muted-foreground">{timeAgo}</div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className={`font-semibold text-sm ${isCredit ? "text-primary" : "text-foreground"}`}>
+                      {isCredit ? "+" : "-"}{parseFloat(tx.amount).toFixed(2)}
+                    </div>
+                    <div className="text-xs text-muted-foreground">{walletData.wallet.currency}</div>
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className="p-8 text-center text-muted-foreground text-sm">
+              No transactions yet.
             </div>
-            <div className="text-right">
-              <div className="font-semibold text-sm text-foreground">-24.50</div>
-              <div className="text-xs text-muted-foreground">USDC</div>
-            </div>
-          </div>
-
-          <div className="rounded-2xl p-4 flex items-center justify-between border border-gray-200 font-bold bg-[#00000000]">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
-                🍕
-              </div>
-              <div className="text-sm font-medium text-foreground">
-                <div className="text-[#000000]">Dinner - Pizza Palace</div>
-                <div className="text-xs text-muted-foreground">2 days ago</div>
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="font-semibold text-sm text-[#ffffff]">-32.00</div>
-              <div className="text-xs text-muted-foreground">USDC</div>
-            </div>
-          </div>
-
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm">
-                AS
-              </div>
-              <div className="text-sm font-medium text-foreground">
-                <div>Sent 100 USDC to Alice</div>
-                <div className="text-xs text-muted-foreground">2 days ago</div>
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="font-semibold text-sm text-foreground">-100.00</div>
-              <div className="text-xs text-muted-foreground">USDC</div>
-            </div>
-          </div>
-
-          <div className="bg-secondary/50 rounded-2xl p-4 flex items-center justify-between border border-gray-200">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold text-sm">
-                🍜
-              </div>
-              <div className="text-sm font-medium text-foreground">
-                <div>Ramen - Tokyo Express</div>
-                <div className="text-xs text-muted-foreground">3 days ago</div>
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="font-semibold text-sm text-foreground">-18.99</div>
-              <div className="text-xs text-muted-foreground">USDC</div>
-            </div>
-          </div>
+          )}
         </div>
         
       </div>
